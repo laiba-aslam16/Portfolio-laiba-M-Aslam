@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume &mdash; Laiba M Aslam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-subtle: #f7f5f0;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --border: #e4e1da;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 3.5rem;
+    }
+
+    .resume-toolbar {
+      max-width: 840px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .resume-sheet {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      box-shadow: 0 10px 25px -12px rgba(24, 24, 27, 0.08);
+    }
+
+    header.resume-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 2.35rem;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .contact-meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    section {
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0 0 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .item-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    .skills-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .skill-row {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .skill-row strong {
+      color: var(--text);
+    }
+
+    .project-block {
+      margin-top: 0.85rem;
+    }
+
+    .project-block h3 {
+      margin: 0 0 0.3rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cert-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .cert-list li {
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .cert-list a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    @media (max-width: 640px) {
+      .contact-meta { text-align: left; }
+      .skills-table { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .resume-toolbar { display: none; }
+      .resume-sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-toolbar">
+    <a class="btn" href="index.html">&larr; Back to Portfolio</a>
+    <div class="toolbar-actions">
+      <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">Open Resume.pdf</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Save as PDF / Print</button>
+    </div>
+  </div>
+
+  <article class="resume-sheet">
+    <header class="resume-header">
+      <div>
+        <h1>LAIBA M ASLAM</h1>
+        <p class="subtitle">INFORMATION TECHNOLOGY STUDENT | AI DATA WEB &amp; MOBILE DEVELOPMENT</p>
+      </div>
+      <div class="contact-meta">
+        <div>0304-2411583 | <a href="mailto:laibaaslam8416@gmail.com">laibaaslam8416@gmail.com</a></div>
+        <div>Tando Allahyar, Sindh, Pakistan</div>
+        <div>
+          LinkedIn: <a href="https://linkedin.com/in/laiba-m-aslam-a50398414" target="_blank" rel="noopener noreferrer">linkedin.com/in/laiba-m-aslam-a50398414</a>
+          &middot;
+          <!-- VS Code Tip: Replace https://github.com/your-username with your actual GitHub profile URL -->
+          <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>
+        Motivated third-year BS Information Technology student at the University of Sindh, Jamshoro, with hands-on experience building AI-enabled applications, responsive websites, mobile applications, and SQL-based databases. Strong foundation in programming, web technologies, mobile app development, data analytics, and problem-solving. Completed Google Data Analytics, Google AI Professional, and AI Essentials certifications. Seeking an internship where I can contribute to digital innovation and AI-focused projects while continuing to develop practical industry skills.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item-row">
+        <span>Bachelor of Science in Information Technology (BSIT) - University of Sindh, Jamshoro, Sindh, Pakistan</span>
+        <span class="date">2024 - Present | Third Year of a 4-year program</span>
+      </div>
+      <p><strong>Relevant Coursework:</strong> Data Structures, Object-Oriented Programming, Database Systems, Web Technologies, Mobile Application Development</p>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="cert-list">
+        <li>
+          <strong>Google Data Analytics Professional Certificate</strong> &mdash;
+          <a href="https://coursera.org/share/02b92a48c942e3be00fd96d99092dd02" target="_blank" rel="noopener noreferrer">https://coursera.org/share/02b92a48c942e3be00fd96d99092dd02</a>
+        </li>
+        <li>
+          <strong>Google AI Professional Certificate</strong> &mdash;
+          <a href="https://coursera.org/share/b8d9492c274d6efa2d3a4fe371ece195" target="_blank" rel="noopener noreferrer">https://coursera.org/share/b8d9492c274d6efa2d3a4fe371ece195</a>
+        </li>
+        <li>
+          <strong>AI Essentials Certificate</strong> &mdash;
+          <a href="https://coursera.org/share/93e37552c5f387d82f387ffbd991193a" target="_blank" rel="noopener noreferrer">https://coursera.org/share/93e37552c5f387d82f387ffbd991193a</a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-table">
+        <div class="skill-row"><strong>Programming:</strong> Python, Java, C++ (basics)</div>
+        <div class="skill-row"><strong>AI &amp; Data:</strong> Artificial Intelligence, Data Analytics, SQL</div>
+        <div class="skill-row"><strong>Web:</strong> HTML5, CSS3, Responsive Web Development, UI/UX</div>
+        <div class="skill-row"><strong>Mobile:</strong> Mobile Application Development, Mobile UI Design</div>
+        <div class="skill-row"><strong>Databases:</strong> SQL, Relational Databases, CRUD, Normalization, Table Relationships</div>
+        <div class="skill-row"><strong>Core:</strong> Data Structures, Algorithms, Object-Oriented Programming, Problem Solving</div>
+        <div class="skill-row" style="grid-column: 1 / -1;"><strong>Professional:</strong> Teamwork, Communication, Independent Learning</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="project-block">
+        <h3>AI-Enabled Application Projects</h3>
+        <ul>
+          <li>Built application projects using AI-related functionality, strengthening practical skills in applying AI concepts to software projects.</li>
+          <li>Worked independently on projects during academic work, weekends, and summer breaks, taking ideas from concept toward functional implementations.</li>
+        </ul>
+      </div>
+
+      <div class="project-block">
+        <h3>Web Development Projects</h3>
+        <ul>
+          <li>Designed and developed multiple responsive websites using HTML5 and CSS3.</li>
+          <li>Applied semantic HTML structure, CSS styling techniques, and clean UI/UX layouts with attention to cross-browser compatibility.</li>
+        </ul>
+      </div>
+
+      <div class="project-block">
+        <h3>Mobile Application Development</h3>
+        <ul>
+          <li>Built multiple mobile applications from concept to completion and gained hands-on experience with mobile UI design and app lifecycle management.</li>
+          <li>Projects include Tasbih App, My Recipe App, Kid Story App, and Calculator.</li>
+        </ul>
+      </div>
+
+      <div class="project-block">
+        <h3>Database Management (SQL)</h3>
+        <ul>
+          <li>Designed and queried relational databases using SQL.</li>
+          <li>Applied data normalization, table relationships, and CRUD operations.</li>
+        </ul>
+      </div>
+
+      <div class="project-block">
+        <h3>Programming Projects</h3>
+        <ul>
+          <li>Developed object-oriented programs using Java and C++ for academic and personal projects.</li>
+          <li>Applied foundational knowledge of data structures, algorithms, and software design principles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Additional Strengths</h2>
+      <ul>
+        <li>Strong interest in AI, digital innovation, data-driven problem solving, and practical technology solutions.</li>
+        <li>Comfortable learning independently and applying new concepts through hands-on projects.</li>
+        <li>Interested in contributing to collaborative, real-world technology and development initiatives.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p><strong>Urdu:</strong> Native proficiency | <strong>English:</strong> Intermediate proficiency (reading, writing, communication)</p>
+    </section>
+  </article>
+</body>
+</html>
